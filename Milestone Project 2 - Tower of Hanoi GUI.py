@@ -74,21 +74,12 @@ def main():
     load_button(win)
     
     # Disk Moving Mechanism:
-    # move_button
-    #move_mechanism()
+    # move_button()
+    # move_mechanism()
     
     # Access points for main window:
     win.getMouse()
     win.close()
-    
-## ----- Helper Function 2 -----
-#def display_message(window, num_tower, tgt_tower):
-    #'''
-    #Purpose: Displays top message of the number of towers and target.
-    #Parameters: -> window, num_tower, tgt_tower
-    #Returns: -> None.
-    #'''
-    ## Display Message:
     
 # ----- Helper Function 3 -----
 def tower_display(window):
@@ -149,7 +140,16 @@ def input_entry(window, x, y):
     # Creating input entries:
     num_tower_box = Entry(Point(x + 250, y), 3)
     tgt_tower_box = Entry(Point(x + 250, y + 25), 3)
+    num_tower_box.setText('3')
+    tgt_tower_box.setText('3')
     
+    # Displaying message:
+    message = Text(Point(375, 150), '')
+    message.setSize(25)
+    
+    message.setFill('green')
+    message.draw(window)
+
     # Access point for the entries:
     num_tower_box.draw(window)
     tgt_tower_box.draw(window)
@@ -157,6 +157,8 @@ def input_entry(window, x, y):
     # Accessing entry to use within code:
     num_tower = num_tower_box.getText()
     tgt_tower = tgt_tower_box.getText()
+    message.setText(f'Disks = {num_tower}. Target Tower = {tgt_tower}')
+    win.getMouse()
     
     return num_tower, tgt_tower
 
@@ -243,6 +245,9 @@ def quit_button(window):
     label.setFill('black')
     label.draw(window)
     
+    # Cursor hit-box:
+    
+    
     return button    
 
 # ----- Helper Function 10 -----
@@ -263,6 +268,8 @@ def save_button(window):
     label.setFill('black')
     label.draw(window)
     
+    # Cursor hit-box:
+    
     return button
 
 # ----- Helper Function 11 -----
@@ -282,6 +289,8 @@ def load_button(window):
     label.setSize(10)
     label.setFill('black')
     label.draw(window)
+    
+    # Cursor hit-box:
     
     return button    
     
